@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { parseMaxspeedKmh, badgeState, needleAngle } from "./speed.mjs";
+let n=0; const eq=(a,b)=>{assert.deepEqual(a,b);n++;};
+eq(parseMaxspeedKmh("60"),60); eq(parseMaxspeedKmh("60 km/h"),60);
+eq(parseMaxspeedKmh("30 mph"),48); eq(parseMaxspeedKmh("none"),null);
+eq(parseMaxspeedKmh("999"),null); eq(parseMaxspeedKmh("fast"),null);
+eq(badgeState({speedKmh:50,limitKmh:null}).display,"--");
+eq(badgeState({speedKmh:50,limitKmh:60,ageMs:99999}).status,"unknown");
+eq(badgeState({speedKmh:61,limitKmh:60}).status,"over");
+eq(badgeState({speedKmh:60,limitKmh:60}).status,"ok");
+eq(needleAngle(0),-120); eq(needleAngle(240),120); eq(needleAngle(999),120);
+console.log(`speed.test.mjs ${n}/${n} pass`);
