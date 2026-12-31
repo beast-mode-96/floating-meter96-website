@@ -8,7 +8,7 @@ export function parseMaxspeedKmh(value) {
   if (!m) return null;
   let kmh = Number(m[1]);
   if (m[2] === "mph") kmh *= 1.609344;
-  kmh = Math.round(kmh);
+  kmh = Math.floor(kmh);
   return kmh >= 5 && kmh <= 200 ? kmh : null;
 }
 export function badgeState({ speedKmh = null, limitKmh = null, ageMs = 0, staleMs = 15000 } = {}) {
